@@ -1,0 +1,254 @@
+/* Magpie's page supplies its theme as --magpie-*; the local panel uses the fallbacks.
+   warn is amber, not a red-brown: "throttled, will retry" must not read as
+   "restricted". Only --wb-urgent (a real restriction, a dead sign-in) is red. */
+.wb-board{--wb-card:var(--magpie-card,#fff);--wb-line:var(--magpie-line,#dce1d8);--wb-muted:var(--magpie-muted,#69746c);--wb-accent:var(--magpie-accent,#25583e);--wb-soft:var(--magpie-accent-soft,#eaf0e7);--wb-warn:#b8860b;--wb-urgent:#c0392b;--wb-go:#2d61a0;--wb-hover:color-mix(in srgb,var(--wb-muted) 9%,transparent)}
+.wb-sub{font-size:12px;color:var(--wb-muted)}
+.wb-label{font-size:12.5px;font-weight:600}
+.wb-line{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+
+.wb-calm{font-size:12px;color:var(--wb-muted);margin:10px 2px 0}
+
+.wb-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--wb-line);border:1px solid var(--wb-line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.wb-kpi{background:var(--wb-card);padding:11px 14px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.wb-kpi strong{font-size:21px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-kpi .wb-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.wb-list{border:1px solid var(--wb-line);border-radius:12px;overflow:hidden;background:var(--wb-card)}
+.wb-row{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:30px minmax(0,1.1fr) minmax(0,1.3fr) auto auto 14px;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 120ms ease-out}
+.wb-row:hover{background:var(--wb-hover)}
+.wb-row:active{background:color-mix(in srgb,var(--wb-muted) 15%,transparent);transition:none}
+.wb-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
+.wb-list-head{cursor:default;padding:7px 14px;font-size:11.5px;color:var(--wb-muted)}.wb-list-head:hover,.wb-list-head:active{background:none}
+.wb-acct{border-top:1px solid var(--wb-line)}
+.wb-avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--wb-soft);color:var(--wb-accent);font-weight:600;font-size:13px}
+.wb-who{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.wb-who strong{max-width:100%;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-money{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wb-amount{justify-content:flex-start;gap:5px;align-items:baseline}.wb-amount strong{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wb-meter{display:flex;gap:1.5px;height:6px;border-radius:3px;overflow:hidden;background:var(--wb-soft)}
+.wb-seg{background:var(--wb-accent);min-width:2px}.wb-seg.soon{background:var(--wb-warn)}.wb-seg.urgent{background:var(--wb-urgent)}.wb-seg.long{background:color-mix(in srgb,var(--wb-accent) 40%,var(--wb-soft))}
+.wb-glance{display:flex;align-items:center;gap:10px}
+.wb-acts{display:flex;align-items:center;gap:6px;justify-self:end}
+.wb-rings-box{width:30px;height:30px;flex:none}.wb-rings{width:30px;height:30px;display:block}
+.wb-ring-track{fill:none;stroke:var(--wb-soft);stroke-width:3.4}
+.wb-ring{fill:none;stroke-width:3.4;stroke-linecap:round}
+.wb-ring-a{stroke:var(--wb-accent)}.wb-ring-b{stroke:color-mix(in srgb,var(--wb-accent) 68%,var(--wb-card))}.wb-ring-c{stroke:color-mix(in srgb,var(--wb-accent) 42%,var(--wb-card))}
+.wb-spark{width:58px;height:20px}.wb-spark polyline{fill:none;stroke:var(--wb-muted);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.wb-chevron{color:var(--wb-muted);font-size:17px;line-height:1;transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+.wb-row[aria-expanded="true"] .wb-chevron{transform:rotate(90deg)}
+
+/* Critically damped feel: quick start, no overshoot. */
+.wb-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows 280ms cubic-bezier(.2,.8,.2,1)}
+.wb-detail.open{grid-template-rows:1fr}
+.wb-detail-in{overflow:hidden;min-height:0}
+.wb-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;padding:2px 14px 14px 56px}
+.wb-col-l,.wb-col-r{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wb-col-l>.wb-line:has(>.wb-label):not(:first-child),.wb-col-r>.wb-line:has(>.wb-label):not(:first-child){margin-top:8px}
+.wb-name{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wb-when{font-size:12px;color:var(--wb-muted);white-space:nowrap;font-variant-numeric:tabular-nums}.wb-when.soon{color:var(--wb-warn)}.wb-when.urgent{color:var(--wb-urgent);font-weight:600}
+.wb-stats{font-size:12.5px;font-variant-numeric:tabular-nums}
+.wb-pill{flex:none;font-size:11.5px;padding:1px 8px;border-radius:10px;background:var(--wb-soft);white-space:nowrap}
+.wb-pill.ok{color:var(--wb-accent)}.wb-pill.warn{color:var(--wb-warn)}.wb-pill.go{color:var(--wb-go)}
+.wb-bar{height:5px;border-radius:3px;background:var(--wb-soft);overflow:hidden}.wb-bar span{display:block;height:100%;background:var(--wb-go);border-radius:3px}
+.wb-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:54px;align-items:end}
+.wb-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:2px}
+.wb-col span{width:100%;max-width:20px;background:var(--wb-accent);border-radius:3px 3px 1px 1px;opacity:.8}
+.wb-col small{font-size:10px;color:var(--wb-muted);line-height:1}
+.wb-legend{font-size:11.5px;color:var(--wb-muted);margin:8px 2px 0}
+
+
+/* View switcher, shaped like Magpie's own segmented controls. */
+.wb-viewbar{display:flex;justify-content:flex-start;margin-bottom:12px}
+.wb-segs{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--wb-soft);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.wb-seg-btn{all:unset;box-sizing:border-box;padding:3px 12px;border-radius:6px;font-size:12.5px;color:var(--wb-muted);white-space:nowrap;cursor:pointer;transition:background-color 120ms ease-out,color 120ms ease-out}
+.wb-seg-btn:hover{color:inherit}.wb-seg-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
+.wb-seg-btn.on{background:var(--wb-card);color:inherit;font-weight:600;box-shadow:0 0 0 1px var(--wb-line)}
+.wb-enter{animation:wb-enter 220ms cubic-bezier(.2,.8,.2,1)}
+@keyframes wb-enter{from{opacity:0;transform:translateY(4px)}}
+
+/* Rings view */
+.wb-card{background:var(--wb-card);border:1px solid var(--wb-line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.wb-view-rings>.wb-segs{margin-bottom:12px}
+.wb-ringcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.wb-ringcard{all:unset;box-sizing:border-box;background:var(--wb-card);border:1px solid var(--wb-line);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-align:center;transition:border-color 120ms ease-out}
+.wb-ringcard:hover{border-color:var(--wb-muted)}.wb-ringcard:active{transform:scale(.98);transition:transform 100ms ease-out}.wb-ringcard:focus-visible{outline:2px solid var(--wb-accent)}
+.wb-ringcard .wb-rings-big{width:112px;height:112px;margin-bottom:8px}
+.wb-ringcard strong{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-ring-none{width:112px;height:112px;margin-bottom:8px;border-radius:50%;border:12px solid var(--wb-soft);box-sizing:border-box;display:grid;place-items:center;font-size:11.5px;color:var(--wb-muted)}
+.wb-rings-big .wb-ring-track,.wb-rings-big .wb-ring{stroke-width:12}
+.wb-b-top{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:12px;align-items:stretch}.wb-b-top.solo{grid-template-columns:1fr}
+/* The column beside the rings sets the row's height; the rings only fill what's left,
+   so they can never push the card taller than its neighbour. */
+.wb-b-rings{align-items:stretch;padding:18px 16px 16px}
+.wb-ring-fit{flex:1 1 0;min-height:120px;position:relative}
+.wb-ring-fit .wb-rings-big{position:absolute;inset:0;width:100%;height:100%}
+.wb-keys{width:100%;display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.wb-key{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.wb-dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.wb-dot-none{box-shadow:inset 0 0 0 1.5px var(--wb-muted)}
+.wb-dot-a{background:var(--wb-accent)}.wb-dot-b{background:color-mix(in srgb,var(--wb-accent) 68%,var(--wb-card))}.wb-dot-c{background:color-mix(in srgb,var(--wb-accent) 42%,var(--wb-card))}
+.wb-b-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wb-hero{display:flex;align-items:baseline;gap:6px}.wb-hero strong{font-size:30px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.wb-timeline{display:flex;flex-direction:column;gap:4px}
+.wb-track{position:relative;height:58px;margin:0 9px}
+.wb-track::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--wb-line)}
+.wb-pkg-dot{position:absolute;top:12px;transform:translate(-50%,-50%);border-radius:50%;background:var(--wb-accent);box-shadow:0 0 0 2px var(--wb-card)}
+.wb-pkg-dot.soon{background:var(--wb-warn)}.wb-pkg-dot.urgent{background:var(--wb-urgent)}
+.wb-tl-label{position:absolute;top:26px;transform:translateX(-50%);font-size:11.5px;color:var(--wb-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wb-tl-label.low{top:42px}.wb-tl-label.start{transform:translateX(-9px)}.wb-tl-label.end{transform:translateX(calc(-100% + 9px))}
+.wb-tl-label.soon{color:var(--wb-warn)}.wb-tl-label.urgent{color:var(--wb-urgent);font-weight:600}
+.wb-b-foot{margin-top:12px;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.wb-b-todo{display:flex;gap:10px;align-items:baseline;min-width:0;font-size:12.5px}
+.wb-warn-text{color:var(--wb-warn)}
+
+/* Widgets view: small is one cell, medium two, wide the whole row. */
+.wb-widgets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wb-w{background:var(--wb-card);border:1px solid var(--wb-line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
+.wb-w-s{aspect-ratio:1;justify-content:space-between}.wb-w-m{grid-column:span 2}.wb-w-w{grid-column:1/-1}
+.wb-w.soon{--tone:var(--wb-warn)}.wb-w.urgent{--tone:var(--wb-urgent)}
+.wb-w.soon,.wb-w.urgent{background:color-mix(in srgb,var(--tone) 10%,var(--wb-card));border-color:color-mix(in srgb,var(--tone) 35%,transparent);color:var(--tone)}
+.wb-w.soon .wb-w-title,.wb-w.urgent .wb-w-title,.wb-w.soon .wb-w-foot,.wb-w.urgent .wb-w-foot{color:var(--tone)}
+.wb-w-title{font-size:12px;color:var(--wb-muted);font-weight:600}
+.wb-w-big{font-size:34px;font-weight:650;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.wb-w-mid{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.wb-w-foot{font-size:12px;color:var(--wb-muted);display:flex;flex-direction:column;gap:1px}
+.wb-w-corner{position:absolute;top:12px;right:16px;font-size:17px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.wb-w-acct{display:flex;flex-direction:column;gap:4px}.wb-num{font-size:12.5px;font-variant-numeric:tabular-nums}
+.wb-w-rings{display:flex;gap:14px;flex-wrap:wrap}.wb-w-ring{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.wb-w-ring .wb-rings{width:40px;height:40px}.wb-w-ring .wb-sub{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-stack .wb-stack-col{width:100%;max-width:22px;display:flex;flex-direction:column-reverse;gap:1px;border-radius:3px 3px 1px 1px;overflow:hidden}
+.wb-stack .wb-stack-col span{flex-basis:0;min-height:2px;opacity:1;border-radius:0;max-width:none}
+.wb-acc-0,.wb-stack .wb-col span.wb-acc-0{background:var(--wb-accent)}.wb-acc-1,.wb-stack .wb-col span.wb-acc-1{background:color-mix(in srgb,var(--wb-accent) 62%,var(--wb-card))}.wb-acc-2,.wb-stack .wb-col span.wb-acc-2{background:color-mix(in srgb,var(--wb-accent) 32%,var(--wb-card))}
+.wb-w-keys{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted)}.wb-w-keys .wb-key{font-size:12px}
+
+/* The official sign-in the add-account button started. */
+.wb-signin{border:1px solid var(--wb-line);background:var(--wb-card);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.wb-signin.waiting{border-color:color-mix(in srgb,var(--wb-go) 40%,transparent);color:var(--wb-go)}
+.wb-signin.done{color:var(--wb-accent)}.wb-signin.failed{border-color:color-mix(in srgb,var(--wb-urgent) 40%,transparent);color:var(--wb-urgent)}
+.wb-url{user-select:all;overflow-wrap:anywhere}
+
+/* Today's schedule, under every view. */
+.wb-sched{margin-top:12px;background:var(--wb-card);border:1px solid var(--wb-line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.wb-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.wb-slot{border:1px solid var(--wb-line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wb-slot strong{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wb-slot.next{border-color:var(--wb-accent);box-shadow:inset 0 0 0 1px var(--wb-accent)}.wb-slot.next .wb-pill{color:var(--wb-accent);font-weight:600}
+.wb-pill.urgent{color:var(--wb-urgent)}
+.wb-widgets>.wb-sched{grid-column:1/-1;margin-top:0}
+
+@media (max-width:760px){
+  .wb-b-top{grid-template-columns:1fr}
+  .wb-widgets{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-w-m{grid-column:1/-1}
+  .wb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-row{grid-template-columns:30px minmax(0,1fr) auto 14px;row-gap:8px}
+  .wb-row .wb-avatar{grid-column:1;grid-row:1}
+  .wb-row .wb-who{grid-column:2;grid-row:1}
+  .wb-row .wb-acts{grid-column:3;grid-row:1}
+  .wb-row .wb-chevron{grid-column:4;grid-row:1}
+  .wb-row .wb-money{grid-column:2/5;grid-row:2}
+  .wb-row .wb-glance{grid-column:2/5;grid-row:3}
+  .wb-list-head{display:none}
+  .wb-detail-grid{grid-template-columns:1fr;padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){.wb-detail,.wb-chevron,.wb-row,.wb-seg-btn,.wb-ringcard{transition:none}.wb-enter{animation:none}.wb-ringcard:active{transform:none}}
+
+/* The account row's own switch, inside the glance area. */
+.wb-toggle{font:inherit;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:6px;border:1px solid var(--wb-line);background:var(--wb-card);color:var(--wb-muted);cursor:pointer;white-space:nowrap;flex:none}
+.wb-toggle:hover{color:inherit}
+.wb-toggle.on{color:var(--wb-go);border-color:currentColor}
+.wb-toggle:active{transform:scale(.97);transition:transform 100ms ease-out}
+@media (prefers-reduced-motion:reduce){.wb-toggle:active{transform:none}}
+/* A status pill sits after the account's name and before the balance. */
+.wb-who .wb-pill{margin-top:2px;vertical-align:1px}
+.wb-seen{font-size:11px;opacity:.75;white-space:nowrap}
+
+
+
+/* ---- what needs a person ------------------------------------------------
+   Grouped, each group its own fold, the list scrolls inside a bounded box so a
+   long day of alerts can never push the accounts off the screen. */
+.wb-alerts{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden;margin-top:14px}
+.wb-alerts.urgent{border-color:color-mix(in srgb,var(--wb-urgent) 45%,var(--wb-line))}
+.wb-alerts-title{display:inline-flex;align-items:baseline;gap:8px;padding:11px 14px 9px;font-size:13px;font-weight:650}
+.wb-alerts-count{font-size:11.5px;font-weight:500;color:var(--wb-muted)}
+.wb-agroup{border-top:1px solid var(--wb-line)}
+.wb-agroup:first-of-type{border-top:none}
+.wb-agroup-head{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;background:none}
+.wb-agroup-head::-webkit-details-marker{display:none}
+.wb-agroup-head::before{content:"▸";font-size:9px;opacity:.55;transition:transform 120ms ease-out}
+.wb-agroup[open]>summary::before{transform:rotate(90deg)}
+.wb-agroup-head:hover{background:var(--wb-soft)}
+.wb-agroup-name{flex:1}
+.wb-badge{font-size:11px;font-weight:600;line-height:1;padding:3px 7px;border-radius:9px;background:var(--wb-soft);color:var(--wb-muted)}
+.wb-badge.urgent{color:var(--wb-urgent)}
+.wb-agroup-body{padding:2px 14px 10px;max-height:232px;overflow-y:auto}
+/* One item: a title line, then its explanation on its own line. */
+.wb-alert{display:block;padding:7px 0;border-top:1px solid var(--wb-line);font-size:12.5px}
+.wb-alert:first-child{border-top:none}
+.wb-alert>div:first-child{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.wb-alert-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-alert-aside{flex:none;font-size:11.5px;color:var(--wb-muted);white-space:nowrap}
+.wb-alert-note{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--wb-muted);overflow-wrap:anywhere}
+.wb-alert.urgent .wb-alert-text{color:var(--wb-urgent)}
+.wb-alert.warn .wb-alert-text{color:var(--wb-warn)}
+.wb-agroup-body::-webkit-scrollbar{width:8px}
+.wb-agroup-body::-webkit-scrollbar-thumb{background:var(--wb-line);border-radius:4px}
+@media (prefers-reduced-motion:reduce){.wb-agroup-head::before{transition:none}}
+
+
+/* ---- recent runs --------------------------------------------------------
+   One flex row per job (state · actions · time · last line), never a grid whose
+   columns can collapse under a narrow window: a grid with auto columns squeezed
+   the labels to one character per line. Opening a job lists each action as its
+   own fold, so a failure shows its reason without nine other payloads. */
+#jobs{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden}
+#jobs .wb-calm{padding:12px 14px}
+.job{border-top:1px solid var(--wb-line)}
+.job:first-child{border-top:none}
+.job>summary{display:flex;align-items:center;gap:9px;padding:9px 14px;cursor:pointer;list-style:none;font-size:12px;flex-wrap:nowrap}
+.job>summary::-webkit-details-marker{display:none}
+.job>summary::before{content:"▸";font-size:9px;opacity:.5;flex:none;width:10px;transition:transform 120ms ease-out}
+.job[open]>summary::before{transform:rotate(90deg)}
+.job>summary:hover{background:var(--wb-soft)}
+.job-state{flex:0 0 auto;min-width:3.2em;font-weight:600;white-space:nowrap}
+.job-state.running,.job-state.queued{color:var(--wb-go)}
+.job-state.succeeded{color:var(--wb-accent)}
+.job-state.failed,.job-state.interrupted{color:var(--wb-urgent)}
+.job-state.deferred{color:var(--wb-warn)}
+/* The action names get room first; the trailing summary line gives way. Only
+   when even the names don't fit do they ellipsize. */
+.job-actions{flex:0 0 auto;color:var(--wb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-when{flex:0 0 auto;color:var(--wb-muted);font-size:11px;white-space:nowrap}
+.job-last{min-width:0;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job-detail{padding:0 14px 10px 28px;display:flex;flex-direction:column;gap:5px}
+.job-empty{margin:2px 0 6px;color:var(--wb-muted);font-size:12px}
+/* one action */
+.jr{border:1px solid var(--wb-line);border-radius:8px;overflow:hidden}
+.jr.bad{border-color:color-mix(in srgb,var(--wb-urgent) 40%,var(--wb-line))}
+.jr.soft{border-color:color-mix(in srgb,var(--wb-warn) 42%,var(--wb-line))}
+.jr-head{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;list-style:none;font-size:12px}
+.jr-head::-webkit-details-marker{display:none}
+.jr-head:hover{background:var(--wb-soft)}
+.jr-state{flex:none;width:14px;text-align:center;font-size:11px;opacity:.75}
+.jr.bad .jr-state{color:var(--wb-urgent);opacity:1}
+.jr.soft .jr-state{color:var(--wb-warn);opacity:1}
+.jr.soft .jr-hint{color:var(--wb-warn)}
+.jr.ok .jr-state{color:var(--wb-accent);opacity:1}
+.jr-action{flex:0 0 auto;font-weight:600;white-space:nowrap}
+.jr-account{flex:1 1 auto;min-width:0;color:var(--wb-muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jr-hint{flex:none;color:var(--wb-muted);font-size:11px;white-space:nowrap}
+.jr-hint:empty{display:none}
+.jr-error,.jr-data,.jr-log{margin:0;padding:8px 10px;border-top:1px solid var(--wb-line);background:var(--wb-soft);font:11.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
+.jr-error{color:var(--wb-urgent)}
+.jr.soft .jr-error{color:var(--wb-warn)}
+.jr-log{max-height:240px}
+/* What the action returned, in a sentence; the object itself is one fold down. */
+.jr-gist{margin:0;padding:8px 10px;border-top:1px solid var(--wb-line);font-size:12px;line-height:1.5;color:inherit}
+.jr-raw>.jr-raw-head{padding:4px 10px;font-size:11.5px;color:var(--wb-muted);cursor:pointer;list-style:none;border-top:1px dashed var(--wb-line)}
+.jr-raw>.jr-raw-head::-webkit-details-marker{display:none}
+.jr-raw>.jr-raw-head::before{content:"▸ ";font-size:10px}
+.jr-raw[open]>.jr-raw-head::before{content:"▾ "}
+.jr-raw>.jr-raw-head:hover{background:var(--wb-soft)}
+@media (prefers-reduced-motion:reduce){.job>summary::before{transition:none}}
+
+/* The account row's sign-out button reads as a destructive action. */
+.wb-toggle.danger:hover{color:var(--wb-urgent);border-color:currentColor}

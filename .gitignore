@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+# Board snapshots are generated at runtime and carry account names; the
+# numbered copies are Finder/iCloud duplicates of them.
+page/data*.js
