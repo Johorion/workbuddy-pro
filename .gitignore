@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.DS_Store
+# The board snapshot is generated at runtime and carries account names.
+page/data.js

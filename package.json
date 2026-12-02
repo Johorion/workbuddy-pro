@@ -1,0 +1,59 @@
+{
+  "name": "workbuddy-pro",
+  "version": "1.5.0",
+  "description": "WorkBuddy 的两个版本都做成 Magpie 供应商，成长中心也一起收进来：账号可以取自 Magpie，也能一键导入 JSON（同步进 provider 账号库）；健康探测、每日签到、成长任务、连登、猫猫旅行、看板与定时，全在一个插件页面里。",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "page",
+    "!page/data.js",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node lib/server.mjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "magpie": ">=0.1.1340"
+  },
+  "keywords": [
+    "magpie",
+    "opencode",
+    "opencode-plugin",
+    "workbuddy",
+    "codebuddy",
+    "growth",
+    "checkin"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "page": {
+      "title": "WorkBuddy Pro",
+      "titles": {
+        "zh": "WorkBuddy Pro",
+        "en": "WorkBuddy Pro"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 3440,
+        "option": "port"
+      }
+    },
+    "permissions": [],
+    "options": {
+      "port": 3440
+    },
+    "name": "WorkBuddy Pro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/Johorion/workbuddy-pro.git"
+  },
+  "homepage": "https://gitee.com/Johorion/workbuddy-pro#readme"
+}

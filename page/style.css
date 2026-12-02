@@ -1,0 +1,43 @@
+body{margin:0;padding:20px 22px 28px;max-width:1080px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:13px;font-weight:600;margin:22px 2px 8px}
+.muted{color:var(--wb-muted);font-size:12px;margin:0}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{font-size:12.5px;padding:4px 12px;border-radius:7px;cursor:pointer}
+.actions button:active{transform:scale(.97);transition:transform 100ms ease-out}
+.actions .quiet{background:none;border-color:transparent;color:var(--wb-muted)}.actions .quiet:hover{color:inherit}
+/* magpie's own footer line, for a page: a pill floating over the page's foot,
+   in the same colours and shape the window gives a plugin's toast. */
+.note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 32px);margin:0;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:500;line-height:1.4;background:var(--wb-card,#fff);color:var(--wb-accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 30%,transparent),0 6px 20px rgba(0,0,0,.28);animation:note-in .2s ease-out}
+.note.ok{color:var(--wb-accent)}
+.note.warn{color:var(--wb-warn)}
+.note.bad{color:var(--wb-urgent)}
+.note.confirm{display:flex;align-items:center;gap:10px;pointer-events:auto;font-weight:400}
+.note.confirm .wb-toggle{font-size:12px;padding:3px 10px}
+@keyframes note-in{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.note{animation:none}}
+#jobs>p{padding:10px 14px}
+footer{font-size:11.5px;margin-top:18px}
+
+/* The schedule and settings fold. Before this, the form had no rule at all:
+   every label and input ran together as one line of prose. */
+.settings{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);margin-top:14px;overflow:hidden}
+.settings>summary{display:flex;align-items:baseline;gap:8px;padding:10px 14px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:600}
+.settings>summary::-webkit-details-marker{display:none}
+.settings>summary::before{content:"▸";font-size:9px;opacity:.5;flex:none;width:10px;transition:transform 120ms ease-out}
+.settings[open]>summary::before{transform:rotate(90deg)}
+.settings>summary:hover{background:var(--wb-soft)}
+.settings>summary .muted{font-weight:400}
+#config-form{display:flex;flex-direction:column;gap:10px;padding:4px 14px 14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px}
+.fields>label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--wb-muted);min-width:0}
+#sources.fields>label{flex-direction:row;align-items:center;gap:6px;font-size:12px;color:inherit}
+.fields input[type="text"],.fields input:not([type]){font:inherit;font-size:12.5px;padding:5px 8px;border-radius:7px;border:1px solid var(--wb-line);background:var(--wb-card);color:inherit;min-width:0}
+.fields input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-1px}
+.fields input[type="checkbox"]{margin:0}
+.form-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#config-form button[type="submit"]{font-size:12.5px;padding:5px 14px;border-radius:7px;cursor:pointer}
+#saved{font-size:11.5px}
+@media (prefers-reduced-motion:reduce){.settings>summary::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.actions button:active{transform:none}}
