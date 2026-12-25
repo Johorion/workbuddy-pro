@@ -1,4 +1,5 @@
 {
+  "author": "johorion",
   "name": "workbuddy-pro",
   "version": "1.6.0",
   "description": "WorkBuddy 的两个版本都做成 Magpie 供应商，成长中心也一起收进来：账号可以取自 Magpie，也能一键导入 JSON（同步进 provider 账号库）；健康探测、每日签到、成长任务、连登、猫猫旅行、看板与定时，全在一个插件页面里。",
